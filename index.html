@@ -779,7 +779,54 @@ body:has(#selectScreen[style*="display: flex"]) #pbHud{display:none!important}
 :root[data-theme=dark] #relayTopHud .relayHudTeam.blue .relayHudCard.active{border-color:#6296ff!important}
 :root[data-theme=dark] #relayTopHud .relayHudTeam.red .relayHudCard.active{border-color:#fa7d8a!important}
 :root[data-theme=dark] :is(.skillBarTrack,.skillTrack,.hpBar){border-color:#4a515e!important}
-</style></head>
+</style><style id="mobile-fixes-427">/* Mobile panels must never retain both desktop vertical anchors. */
+html,body{overscroll-behavior:none}
+#root{width:100%;height:100dvh;height:var(--bb2-view-height,100dvh)}
+:root[data-mobile=true] #hud .hpBarWrap{bottom:auto!important;height:auto!important;min-height:0;max-height:114px;overflow:hidden}
+:root[data-mobile=true] #hud #hpP3{top:auto!important;bottom:62px!important;left:8px!important}
+:root[data-mobile=true] #roundInfo{bottom:auto!important;height:auto;white-space:nowrap;max-width:90vw}
+:root[data-mobile=true] #hud .hpTitleRow{gap:4px}
+:root[data-mobile=true] #hud .hName{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:root[data-mobile=true] #hud .hNum{flex-shrink:0}
+:root[data-mobile=true] #hud .uiAmmoHead>span{max-width:60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-mobile=true] #rotateHint{display:none!important}
+:root[data-mobile=true] #centerMsg{font-size:clamp(22px,8vw,44px);width:95%;overflow-wrap:anywhere}
+:root[data-mobile=true] #resultOverlay{position:fixed;inset:0;height:var(--bb2-view-height,100dvh);justify-content:flex-start;gap:16px;padding:24px 14px max(24px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;z-index:100}
+:root[data-mobile=true] #resultOverlay>*{flex-shrink:0;max-width:100%}
+:root[data-mobile=true] #resultOverlay h2{font-size:clamp(22px,7vw,32px);letter-spacing:1px;text-align:center;overflow-wrap:anywhere;margin-top:auto}
+:root[data-mobile=true] #resultOverlay>button:last-child{margin-bottom:auto}
+:root[data-mobile=true] #matchStats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;max-width:600px}
+:root[data-mobile=true] #matchStats .statCol{width:calc(50% - 5px);min-width:0;padding:12px}
+:root[data-mobile=true] #matchStats .statName{overflow-wrap:anywhere}
+:root[data-mobile=true] #teamResults{max-height:none;width:100%;overflow:auto}
+:root[data-mobile=true] #resultOverlay button{min-height:44px;letter-spacing:1px;padding:12px 24px}
+:root[data-mobile=true] #dexScreen{height:var(--bb2-view-height,100dvh);padding:12px 12px max(12px,env(safe-area-inset-bottom));gap:10px;overflow:hidden}
+:root[data-mobile=true] #dexScreen>.logoWrap{flex-shrink:0}
+:root[data-mobile=true] #dexScreen .logoWrap h1{font-size:24px!important;letter-spacing:3px}
+:root[data-mobile=true] #dexScreen .logoWrap .sub{display:none}
+:root[data-mobile=true] .dexActions{flex-shrink:0;gap:6px;width:100%;justify-content:center}
+:root[data-mobile=true] .dexActions button,:root[data-mobile=true] .dexActions select,:root[data-mobile=true] .dexActions summary{font-size:12px!important;padding:8px!important;min-height:36px;letter-spacing:0}
+:root[data-mobile=true] .dexActions .tourneySetting{font-size:11px;gap:5px}
+:root[data-mobile=true] #dexGrid{flex:1 1 0;min-height:0;max-height:none!important;width:100%;overflow-y:auto;overscroll-behavior:contain;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px}
+:root[data-mobile=true] #dexGrid .dexThumb{height:180px;min-height:180px;padding:12px 6px;gap:8px;overflow:hidden}
+:root[data-mobile=true] #dexGrid .dexThumbPortrait{width:76px;height:76px;flex-shrink:0}
+:root[data-mobile=true] #dexGrid .dexThumbName{font-size:14px;text-align:center;overflow-wrap:anywhere}
+:root[data-mobile=true] #dexGrid .dexThumbRole{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex-shrink:0;line-height:1.5;max-height:33px;font-size:11px;max-width:100%}
+:root[data-mobile=true] #resultOverlay #battleAnalysisBtn{position:static;transform:none;order:10;margin:0 0 auto}
+:root[data-mobile=true] #dexCloseBtn,:root[data-mobile=true] #dexBackBtn{flex-shrink:0;min-height:40px;padding:9px 24px;font-size:13px;letter-spacing:1px}
+:root[data-mobile=true] #dexScreen:has(.suDetail)>.dexActions{display:none}
+:root[data-mobile=true] #dexGrid.suDetail{overflow:hidden;display:flex;flex-direction:column}
+:root[data-mobile=true] #dexGrid .suCard{height:100%;max-height:100%!important;min-height:0;flex:1}
+:root[data-mobile=true] #dexGrid .suBody{min-height:0;overflow:auto;overscroll-behavior:contain}
+@media (orientation:landscape){
+ :root[data-mobile=true] #dexGrid:not(.suDetail){grid-template-columns:repeat(4,minmax(0,1fr))}
+ :root[data-mobile=true] #dexGrid .dexThumb{height:168px;min-height:168px}
+ :root[data-mobile=true] #dexGrid .dexThumbPortrait{width:64px;height:64px}
+ :root[data-mobile=true] #hud #hpP3{bottom:62px!important}
+ :root[data-mobile=true] #matchStats .statCol{width:calc(33.333% - 8px)}
+}
+</style>
+</head>
 <body>
 <div id="root">
 
@@ -1089,6 +1136,7 @@ const AudioSys = (function(){
     if(soundReduced){const now=performance.now();if(now-soundLastTone<65)return;soundLastTone=now;gainVal=(gainVal||.2)*.65;dur=Math.min(dur,.16);}
     try{
       const ac = ensure();
+      if(ac.state!=="running")return;
       const osc = ac.createOscillator();
       const gain = ac.createGain();
       osc.type = type || 'sine';
@@ -1097,6 +1145,7 @@ const AudioSys = (function(){
       gain.gain.setValueAtTime(gainVal||0.2, ac.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
       osc.connect(gain); gain.connect(ac.destination);
+      osc.onended=()=>{osc.disconnect();gain.disconnect();};
       osc.start(); osc.stop(ac.currentTime + dur);
     }catch(e){}
   }
@@ -1104,6 +1153,7 @@ const AudioSys = (function(){
     if(simulating||settingsOpen||soundReduced) return;
     try{
       const ac = ensure();
+      if(ac.state!=="running")return;
       const bufferSize = ac.sampleRate * dur;
       const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
       const data = buffer.getChannelData(0);
@@ -1113,6 +1163,7 @@ const AudioSys = (function(){
       const gain = ac.createGain();
       gain.gain.setValueAtTime(gainVal||0.2, ac.currentTime);
       src.connect(gain); gain.connect(ac.destination);
+      src.onended=()=>{src.disconnect();gain.disconnect();};
       src.start();
     }catch(e){}
   }
@@ -2635,7 +2686,7 @@ const CHANGELOG = [{"date":"2026-12-05","title":"긴급 밸런스 · 해킹 및 
 const ARENA = { w: 760, h: 760, wallThickness: 22 };
 let canvas, ctx2d, W=0,H=0, scale=1, offsetX=0, offsetY=0;
 function resizeCanvas(){
-  W = window.innerWidth; H = window.innerHeight;
+  W = Math.round(window.visualViewport?.width||window.innerWidth); H = Math.round(window.visualViewport?.height||window.innerHeight);
   canvas.width = W; canvas.height = H;
   const s = Math.min(W/ARENA.w, H/ARENA.h) * 0.92;
   scale = s;
@@ -14776,7 +14827,7 @@ function jarvisTick(e,dt){
  while(remaining>1e-9){
   if(j.left<=1e-9){
    if(j.mode==='rest'){
-    j.mode=['guard','fire'][Math.floor(Math.random()*2)];j.left=4;j.elapsed=0;j.nextShot=0;j.shots=0;j.turn=null;j.heading=Math.atan2(e.vy,e.vx);j.glide=0;jarvisAnnounce(e,j.mode);
+    j.mode=['guard','fire'][Math.floor(Math.random()*2)];j.left=e.def.jarvisDuration;j.elapsed=0;j.nextShot=0;j.shots=0;j.turn=null;j.heading=Math.atan2(e.vy,e.vx);j.glide=0;jarvisAnnounce(e,j.mode);
     if(j.mode==='flight'){e.imBeam=null;e.imVolley=null;e.jarvisBeam=null;e.imBurstShots=0;}
    }else{if(j.mode==='guard'){j.shieldHold=1.5;}if(j.mode==='flight'){j.glide=.25;jarvisSound('end');}j.mode='rest';j.left=5;}
   }
@@ -14790,7 +14841,7 @@ function jarvisTick(e,dt){
 function jarvisDronePos(e){const clock=e.imClock||0;return{x:e.x-Math.cos(Math.atan2(e.vy,e.vx))*(e.radius+22),y:e.y-e.radius-15+Math.sin(clock*3)*4};}
 function jarvisFire(e,t,dt,missile){
  const j=e.jarvis;if(!j||jarvisBlocked(e)||!t?.alive)return;
- const end=(j.elapsed||0)+dt,interval=missile?.25:.275;
+ const end=(j.elapsed||0)+dt,interval=missile?.25:e.def.jarvisFireInterval;
  while((j.nextShot||0)<end-1e-9){
   const side=j.shots%2?1:-1;
   if(missile){spawnProjectile(e,t,{dmg:e.def.missileDamage,speed:e.def.missileLaunchSpeed,homing:true,ironMissile:true,angleOffset:side*.55,muzzleOffset:22,muzzleSide:side,color:'#ffb354',radius:5,life:4,silent:true});const p=projectiles[projectiles.length-1];p.imAge=0;p.imTrail=[];AudioSys.ironLaunch();}
@@ -14823,14 +14874,14 @@ function drawJarvis(e){
  const j=e.jarvis;if(!j||!ctx2d)return;const c=ctx2d,p=jarvisDronePos(e),color=({guard:'#53d6b5',flight:'#66aeff',fire:'#ffa657',rest:'#8395a8'})[j.mode];
  c.save();c.shadowColor=color;c.shadowBlur=vfxReduced?0:9;
  c.save();c.beginPath();c.arc(p.x,p.y,17,0,Math.PI*2);c.clip();if(jarvisImage?.complete&&jarvisImage.naturalWidth)c.drawImage(jarvisImage,p.x-18,p.y-18,36,36);else{c.fillStyle='#123641';c.fill();}c.restore();
- c.strokeStyle=color;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,20,-Math.PI/2,-Math.PI/2+Math.PI*2*j.left/(j.mode==='rest'?5:4));c.stroke();c.shadowBlur=0;
+ c.strokeStyle=color;c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,20,-Math.PI/2,-Math.PI/2+Math.PI*2*j.left/(j.mode==='rest'?5:e.def.jarvisDuration));c.stroke();c.shadowBlur=0;
  if(j.mode==='guard'&&e.jarvisShield>0){c.strokeStyle='#71ead0';c.globalAlpha=.35;c.lineWidth=2;c.beginPath();c.arc(e.x,e.y,e.radius+5,0,Math.PI*2);c.stroke();c.globalAlpha=1;}
  jarvisAccelerationFx(e);
  if(j.subtitleLeft>0){c.font='11px sans-serif';c.textAlign='center';c.lineWidth=3;c.strokeStyle=darkMode?'#101114':'#fff';c.fillStyle=darkMode?'#d8e9f6':'#23445c';c.strokeText(j.subtitle,e.x,e.y-e.radius-48);c.fillText(j.subtitle,e.x,e.y-e.radius-48);}
  c.restore();
 }
 
-const JARVIS_SKILLS=updateSkillBars;updateSkillBars=function(e,id){JARVIS_SKILLS(e,id);if(e?.def.id!=='ironman')return;const bar=document.getElementById(id+'_jarvis');if(!bar)return;const j=jarvisState(e),active=j.mode!=='rest',fraction=active?j.left/4:1-j.left/5;bar.style.width=(100*Math.max(0,Math.min(1,fraction)))+'%';bar.title=active?JARVIS_NAMES[j.mode]:'지원 준비 중';const row=bar.closest('.skillBarRow');if(row){row.dataset.ready=String(!active&&j.left<=0);row.dataset.active=String(active);const label=row.querySelector('.skLabel'),value=row.querySelector('.uiSkillValue');if(label)label.textContent='J.A.R.V.I.S';if(value)value.textContent=active?'사용 중':j.left<=0?'준비':'충전 중';row.setAttribute('aria-label','J.A.R.V.I.S · '+bar.title);}};
+const JARVIS_SKILLS=updateSkillBars;updateSkillBars=function(e,id){JARVIS_SKILLS(e,id);if(e?.def.id!=='ironman')return;const bar=document.getElementById(id+'_jarvis');if(!bar)return;const j=jarvisState(e),active=j.mode!=='rest',fraction=active?j.left/e.def.jarvisDuration:1-j.left/5;bar.style.width=(100*Math.max(0,Math.min(1,fraction)))+'%';bar.title=active?JARVIS_NAMES[j.mode]:'지원 준비 중';const row=bar.closest('.skillBarRow');if(row){row.dataset.ready=String(!active&&j.left<=0);row.dataset.active=String(active);const label=row.querySelector('.skLabel'),value=row.querySelector('.uiSkillValue');if(label)label.textContent='J.A.R.V.I.S';if(value)value.textContent=active?'사용 중':j.left<=0?'준비':'충전 중';row.setAttribute('aria-label','J.A.R.V.I.S · '+bar.title);}};
 const JARVIS_STATE_TEXT=combatStateText;combatStateText=function(e){return e.def.id==='ironman'?'':JARVIS_STATE_TEXT(e);};
 Object.assign(dexSummaries,{ironman:'자비스의 무작위 지원과 미사일·유니빔으로 싸운다.',seungwoo:'작은 체형으로 농구공을 쏘고 겉옷을 벗어 즉시 재장전한다.'});
 AA_SPECS.ironman.skills.push('집속 리펄서');AA_SPECS.ironman.metrics.push('자비스 보호막 흡수');AA_SPECS.seungwoo.skills=AA_SPECS.seungwoo.skills.filter(x=>x!=='뱃살치기');
@@ -15015,6 +15066,63 @@ const b426Index=CHANGELOG.length;CHANGELOG.push({title:'PATCH 4.26 · 8인 밸�
 '고스트 라이더: 엔진포효 범위 275 → 200px, 준비 중 범위 안의 적 감속 20% 추가, 공포 1.25초 → 1.5초. 참회의 시선 첫·재사용 쿨타임 12초 통일, 최대 피해 85 → 90.',
 '샌즈: 가스터 블래스터 첫 발사 준비 0.2초 추가 후 1.5초 발사. 직접 피해·쿨타임 유지. 회피 쿨타임 11초 → 12초.'
 ]});PATCH_ARCHIVE_GROUPS.push({from:b426Index,to:b426Index,version:'4.26',title:'8인 밸런스 및 투척 수정',summary:'보호·화력 자비스 · 포효 감속 · 잠자기 기상·투척 정상화 · 샌즈 선딜'});
+
+const MOBILE_PATCH_427=true;
+if(!background){
+ const fitMobileViewport=()=>{document.documentElement.style.setProperty('--bb2-view-height',Math.round(window.visualViewport?.height||innerHeight)+'px');};
+ window.addEventListener('resize',fitMobileViewport);window.visualViewport?.addEventListener('resize',fitMobileViewport);fitMobileViewport();
+ // Render combat at its original rate; only throttle DOM HUD work on small devices.
+ const hud427=updateHUD;let hudNext427=0,hudSession427=-1,hudPhase427='';
+ updateHUD=function(...args){const now=performance.now(),changed=hudSession427!==battleSession||hudPhase427!==state.phase;
+  if(document.documentElement.dataset.mobile==='true'&&!changed&&now<hudNext427)return;
+  hudNext427=now+100;hudSession427=battleSession;hudPhase427=state.phase;return hud427(...args);
+ };
+ function resumeMobileBattle427(){
+  if(document.hidden)return;fitMobileViewport();if(canvas)resizeCanvas();
+  if(!['countdown','fight','over'].includes(state.phase)||tournament)return;
+  cancelAnimationFrame(battleFrame);state.lastTime=performance.now();battleFrame=requestAnimationFrame(loop);
+  AudioSys.pause(settingsOpen||pbWaitingForChoice());
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(battleFrame);AudioSys.pause(true);}else resumeMobileBattle427();});
+ window.addEventListener('pageshow',resumeMobileBattle427);
+}
+const mobile427Index=CHANGELOG.length;
+CHANGELOG.push({title:'PATCH 4.27 · 모바일 화면 수정',date:'2026-12-09',items:[
+ '모바일 HUD: 모드 이름과 세 번째 캐릭터 정보창이 화면 끝까지 늘어나 전장을 가리던 위치 충돌 수정.',
+ '모바일 도감: 캐릭터 초상화·이름 확대, 상단 메뉴 축소, 목록 스크롤 영역 확보 및 세부 설명 높이 조정.',
+ '모바일 경기 결과: 카드 자동 줄바꿈, 승리 제목 크기 조정, 세로 스크롤 지원으로 잘림 수정.',
+ '모바일 브라우저: 주소창·하단 도구막대에 따라 달라지는 실제 화면 높이 반영.',
+ '안정성: 종료된 효과음 연결 정리, 모바일 정보창 갱신 부하 감소, 앱 복귀 시 전투 루프 재개 처리. 전투 판정 속도는 유지.'
+]});
+PATCH_ARCHIVE_GROUPS.push({from:mobile427Index,to:mobile427Index,version:'4.27',title:'모바일 화면 수정',summary:'HUD 늘어남 · 결과 잘림 · 도감 확대 · 실제 화면 높이 대응'});
+
+const BALANCE_PATCH_428=true;
+Object.assign(HEROES.ironman,{jarvisDuration:3.5,jarvisFireInterval:.3});
+Object.assign(HEROES.snorlax,{napHeal:75,pressGround:.1,pressReduction:.5});
+Object.assign(HEROES.seungwoo,{magSize:14,jacketCd:13,jacketSpeedMult:1.75});
+Object.assign(HEROES.reinhardt,{chargeSpeed:925,chargeGrabDamage:100,beerSpeedMult:1.15});
+Object.assign(HEROES.chainsawman,{axeDamage:6,ignitionDamage:19});
+HEROES.ironman.desc='J.A.R.V.I.S가 보호·화력 중 하나를 3.5초 지원한 뒤 5초 대기한다.';
+const B428_DETAILS=heroDetailSections;
+heroDetailSections=function(h){const groups=B428_DETAILS(h);
+ if(h.id==='ironman'){const g=groups.find(x=>x.title.includes('J.A.R.V.I.S'));if(g)for(const r of g.rows){
+  if(r.label==='지원 지속시간')r.value='3.5초';
+  if(r.label==='주기')r.value='무작위 지원 3.5초 → 대기 5초';
+  if(r.label==='보호 지원'){r.value='보호막 10 HP/s';r.note='3.5초간 35 생성 · 상한 없음';}
+  if(r.label==='발사 간격'){r.value='0.3초';r.note='피해 3 · 첫 발 즉시 · 3.5초간 최대 12발';}
+  if(r.label==='드론 리펄서 DPS'){r.value='10 HP/s';r.note='3 ÷ 0.3 · 지원 1회 전탄 적중 시 최대 36피해';}
+ }}
+ if(h.id==='seungwoo')for(const g of groups)if(g.title.includes('겉옷'))for(const r of g.rows)if(r.label==='이동속도'){r.value='175%';r.note='사용 전 이동속도의 1.75배 · 기존 150%에서 변경';}
+ return groups;
+};
+const b428Index=CHANGELOG.length;CHANGELOG.push({title:'PATCH 4.28 · 5인 밸런스 조정',date:'2026-12-09',items:[
+ '아이언맨: J.A.R.V.I.S 화력 지원 드론 리펄서 발사 간격 0.275초 → 0.3초, 지원 지속시간 4초 → 3.5초. 보호막 초당 생성 10·지원 종료 후 쿨타임 5초 유지.',
+ '잠만보: 잠자기 초당 회복량 30 → 25, 3초 최대 회복량 90 → 75. 누르기 착지 후 다음 도약 대기 0.08초 → 0.1초, 공중 피해 감소 60% → 50%.',
+ '오승우: 탄창 12발 → 14발. 겉옷벗기 쿨타임 14초 → 13초, 이동속도 배율 150% → 175%. 지속시간 4.5초·즉시 전탄 재장전 유지.',
+ '라인하르트: 돌진 속도 850 → 925px/s, 돌진 충돌 피해 115 → 100. 맥주 이동속도 증가 20% → 15%.',
+ '덴지 / 체인소맨: 덴지 벌목도끼 피해 4 → 6, 강화 돌진 직격 피해 18 → 19. 일반 광란의 돌진 피해 유지.',
+ '도감·스킬창: 지원 시간, 회복량, 탄창, 속도, 피해 및 관련 DPS 표기 동기화.'
+]});PATCH_ARCHIVE_GROUPS.push({from:b428Index,to:b428Index,version:'4.28',title:'5인 밸런스 조정',summary:'자비스·잠만보 조정 · 오승우·덴지 강화 · 라인하르트 돌진 조정'});
 
 if(background){
   self.onmessage=({data})=>{
